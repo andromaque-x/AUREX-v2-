@@ -57,17 +57,21 @@ body {
 .nav nav a:hover { color: var(--gold); }
 
 .héros {
+    width: 100%;
     min-height: 100vh;
     padding-top: 70px;
     position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    overflow: hidden;
 
     background-image: url("aurex-hero.png");
     background-position: center center;
     background-size: cover;
     background-repeat: no-repeat;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
 }
 
 .hero::after {
