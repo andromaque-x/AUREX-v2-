@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AUREX — Cars • Watches • Luxury</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#050505;
+      --panel:#0b0b0b;
+      --gold:#d6a83c;
+      --gold2:#f0cc70;
+      --white:#f5f5f5;
+      --muted:#aaa;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      background:var(--bg);
+      color:var(--white);
+      font-family:Inter,Arial,sans-serif;
+      line-height:1.6;
+    }
+    a{color:inherit;text-decoration:none}
+
+    /* NAVIGATION */
+    nav{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:72px;
+      z-index:1000;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 5%;
+      background:rgba(5,5,5,.94);
+      border-bottom:1px solid rgba(255,255,255,.10);
+      backdrop-filter:blur(12px);
+    }
+
+    .brand{
+      font-family:Cinzel,serif;
+      font-size:18px;
+      letter-spacing:1px;
+      white-space:nowrap;
+    }
+    .brand span{color:var(--gold)}
+
+    .menu{
+      display:flex;
+      gap:30px;
+      list-style:none;
+    }
+    .menu a{
+      font-size:13px;
+      font-weight:700;
+      letter-spacing:1px;
+      transition:.2s;
+    }
+    .menu a:hover{color:var(--gold2)}
+
+    /* ACCUEIL */
+    .hero{
+      min-height:820px;
+      padding-top:72px;
+      position:relative;
+      overflow:hidden;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      background:#050505;
+    }
+
+    /* UNE SEULE IMAGE : aurex-hero.png */
+    .hero-image{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      z-index:0;
+      opacity:.82;
+    }
+
+    .hero-overlay{
+      position:absolute;
+      inset:0;
+      z-index:1;
+      background:
+        linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.70)),
+        linear-gradient(to bottom,transparent 55%,#050505 100%);
+    }
+
+    .hero-content{
+      position:relative;
+      z-index:2;
+      width:min(900px,90%);
+    }
+
+    .hero-small{
+      margin-bottom:12px;
+      font-family:Cinzel,serif;
+      font-size:14px;
+      letter-spacing:7px;
+    }
+
+    .hero-logo{
+      font-family:Cinzel,serif;
+      font-size:clamp(72px,11vw,155px);
+      line-height:.9;
+      letter-spacing:7px;
+      background:linear-gradient(120deg,#fff 25%,#ddd 48%,#d6a83c 72%);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+
+    .hero-line{
+      width:min(590px,85%);
+      height:1px;
+      margin:24px auto;
+      background:var(--gold);
+    }
+
+    .hero-subtitle{
+      font-family:Cinzel,serif;
+      letter-spacing:7px;
+      font-size:16px;
+    }
+
+    .hero-description{
+      margin:28px auto;
+      max-width:650px;
+      color:#ddd;
+      font-size:16px;
+    }
+
+    .button{
+      display:inline-block;
+      margin-top:8px;
+      padding:15px 30px;
+      border:1px solid var(--gold);
+      color:var(--gold2);
+      font-weight:700;
+      font-size:12px;
+      letter-spacing:1.5px;
+      background:rgba(0,0,0,.45);
+      transition:.25s;
+    }
+
+    .button:hover{
+      background:var(--gold);
+      color:#050505;
+    }
+
+    /* BLOCS */
+    .features{
+      margin:-35px auto 0;
+      position:relative;
+      z-index:5;
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      width:min(1100px,92%);
+      border:1px solid rgba(214,168,60,.35);
+      border-radius:14px;
+      overflow:hidden;
+      background:rgba(5,5,5,.97);
+    }
+
+    .feature{
+      padding:34px 20px;
+      text-align:center;
+      border-right:1px solid rgba(255,255,255,.10);
+    }
+
+    .feature:last-child{border:0}
+    .feature-icon{
+      font-size:28px;
+      color:var(--gold);
+      margin-bottom:10px;
+    }
+    .feature h3{
+      font-family:Cinzel,serif;
+      font-size:15px;
+      letter-spacing:1.5px;
+    }
+    .feature p{
+      color:#aaa;
+      font-size:13px;
+      margin-top:4px;
+    }
+
+    /* SECTIONS */
+    section{
+      padding:95px 6%;
+      max-width:1400px;
+      margin:auto;
+      scroll-margin-top:75px;
+    }
+
+    .section-title{
+      text-align:center;
+      font-family:Cinzel,serif;
+      font-size:clamp(30px,4vw,48px);
+      margin-bottom:12px;
+    }
+    .section-title span{color:var(--gold)}
+
+    .section-intro{
+      text-align:center;
+      color:var(--muted);
+      max-width:700px;
+      margin:0 auto 50px;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:22px;
+    }
+
+    .card{
+      min-height:280px;
+      border:1px solid rgba(255,255,255,.13);
+      border-radius:12px;
+      background:linear-gradient(145deg,#101010,#070707);
+      padding:35px;
+      position:relative;
+      overflow:hidden;
+      transition:.25s;
+    }
+
+    .card:hover{
+      transform:translateY(-5px);
+      border-color:var(--gold);
+    }
+
+    .card-number{
+      color:var(--gold);
+      font-family:Cinzel,serif;
+      font-size:13px;
+      letter-spacing:2px;
+    }
+
+    .card h3{
+      margin-top:35px;
+      font-family:Cinzel,serif;
+      font-size:28px;
+    }
+
+    .card p{
+      color:#aaa;
+      margin-top:12px;
+    }
+
+    .card-link{
+      display:inline-block;
+      margin-top:28px;
+      color:var(--gold2);
+      font-size:12px;
+      font-weight:700;
+      letter-spacing:1px;
+    }
+
+    .about{
+      text-align:center;
+      max-width:900px;
+    }
+
+    .about p{
+      color:#bbb;
+      font-size:17px;
+    }
+
+    /* FOOTER */
+    footer{
+      border-top:1px solid rgba(255,255,255,.12);
+      padding:35px 6%;
+      text-align:center;
+      color:#777;
+      font-size:12px;
+    }
+
+    footer strong{
+      color:var(--gold);
+      font-family:Cinzel,serif;
+    }
+
+    /* MOBILE */
+    @media(max-width:850px){
+      nav{height:62px}
+      .brand{font-size:13px}
+      .menu{gap:13px}
+      .menu a{font-size:10px}
+
+      .hero{
+        min-height:720px;
+        padding-top:62px;
+      }
+
+      .hero-logo{
+        font-size:clamp(58px,17vw,105px);
+        letter-spacing:3px;
+      }
+
+      .hero-small{
+        font-size:10px;
+        letter-spacing:4px;
+      }
+
+      .hero-subtitle{
+        font-size:11px;
+        letter-spacing:4px;
+      }
+
+      .features{
+        grid-template-columns:repeat(2,1fr);
+      }
+
+      .feature:nth-child(2){border-right:0}
+      .feature:nth-child(-n+2){
+        border-bottom:1px solid rgba(255,255,255,.10);
+      }
+
+      .cards{grid-template-columns:1fr}
+    }
+
+    @media(max-width:560px){
+      .menu{gap:9px}
+      .menu a:nth-child(4),
+      .menu a:nth-child(5){display:none}
+
+      .features{grid-template-columns:1fr}
+
+      .feature{
+        border-right:0;
+        border-bottom:1px solid rgba(255,255,255,.10);
+      }
+
+      .feature:last-child{border:0}
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <a href="#accueil" class="brand">
+      ANDROMAQUE<span>X</span> × <span>AUREX</span>
+    </a>
+
+    <ul class="menu">
+      <li><a href="#accueil">ACCUEIL</a></li>
+      <li><a href="#cars">CARS</a></li>
+      <li><a href="#watches">WATCHES</a></li>
+      <li><a href="#luxury">LUXURY</a></li>
+      <li><a href="#apropos">À PROPOS</a></li>
+    </ul>
+  </nav>
+
+  <main>
+
+    <!-- ACCUEIL -->
+    <section id="accueil" class="hero">
+
+      <!-- IMPORTANT : UNE SEULE IMAGE -->
+      <!-- Mets ton image dans le même dossier que index.html et appelle-la aurex-hero.png -->
+      <img class="hero-image" src="aurex-hero.png" alt="Univers AUREX : voitures, montres et luxe">
+
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content">
+        <div class="hero-small">ANDROMAQUE X ×</div>
+
+        <h1 class="hero-logo">AUREX</h1>
+
+        <div class="hero-line"></div>
+
+        <div class="hero-subtitle">CARS • WATCHES • LUXURY</div>
+
+        <p class="hero-description">
+          L'univers des voitures d'exception, de l'horlogerie et du luxe.
+        </p>
+
+        <a href="#cars" class="button">DÉCOUVRIR L'UNIVERS ↓</a>
+      </div>
+    </section>
+
+    <!-- 4 VALEURS -->
+    <div class="features">
+
+      <div class="feature">
+        <div class="feature-icon">🏎</div>
+        <h3>PUISSANCE</h3>
+        <p>Des machines d'exception repoussant les limites.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">⌚</div>
+        <h3>PRÉCISION</h3>
+        <p>L'art horloger à son plus haut niveau.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">◇</div>
+        <h3>EXCLUSIVITÉ</h3>
+        <p>Des pièces rares pour les passionnés.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">♛</div>
+        <h3>LIFESTYLE</h3>
+        <p>Le luxe comme univers de découverte.</p>
+      </div>
+
+    </div>
+
+    <!-- CARS -->
+    <section id="cars">
+
+      <h2 class="section-title">
+        L'univers <span>CARS</span>
+      </h2>
+
+      <p class="section-intro">
+        Supercars, hypercars et automobiles d'exception.
+        Découvre les modèles qui font rêver les passionnés.
+      </p>
+
+      <div class="cards">
+
+        <article class="card">
+          <div class="card-number">01 — PERFORMANCE</div>
+          <h3>Supercars</h3>
+          <p>
+            Les voitures sportives les plus impressionnantes,
+            pensées pour la performance et le plaisir.
+          </p>
+          <a href="#contact" class="card-link">EXPLORER →</a>
+        </article>
+
+        <article class="card">
+          <div class="card-number">02 — EXCELLENCE</div>
+          <h3>Hypercars</h3>
+          <p>
+            Des automobiles rares combinant puissance,
+            technologie et design spectaculaire.
+          </p>
+          <a href="#contact" class="card-link">EXPLORER →</a>
+        </article>
+
+        <article class="card">
+          <div class="card-number">03 — COLLECTION</div>
+          <h3>Classiques</h3>
+          <p>
+            Des modèles iconiques qui ont marqué
+            l'histoire de l'automobile.
+          </p>
+          <a href="#contact" class="card-link">EXPLORER →</a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- WATCHES -->
+    <section id="watches">
+
+      <h2 class="section-title">
+        L'univers <span>WATCHES</span>
+      </h2>
+
+      <p class="section-intro">
+        L'horlogerie de prestige, entre mécanique,
+        précision, design et pièces emblématiques.
+      </p>
+
+      <div class="cards">
+
+        <article class="card">
+          <div class="card-number">01 — HORLOGERIE</div>
+          <h3>Prestige</h3>
+          <p>
+            Des montres qui associent savoir-faire horloger
+            et design exceptionnel.
+          </p>
+          <a href="#contact" class="card-link">DÉCOUVRIR →</a>
+        </article>
+
+        <article class="card">
+          <div class="card-number">02 — COLLECTION</div>
+          <h3>Pièces rares</h3>
+          <p>
+            Une sélection dédiée aux passionnés
+            et collectionneurs.
+          </p>
+          <a href="#contact" class="card-link">DÉCOUVRIR →</a>
+        </article>
+
+        <article class="card">
+          <div class="card-number">03 — STYLE</div>
+          <h3>Iconiques</h3>
+          <p>
+            Des designs reconnaissables qui traversent
+            les générations.
+          </p>
+          <a href="#contact" class="card-link">DÉCOUVRIR →</a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- LUXURY -->
+    <section id="luxury">
+
+      <h2 class="section-title">
+        L'univers <span>LUXURY</span>
+      </h2>
+
+      <p class="section-intro">
+        Un univers consacré au style de vie,
+        aux objets d'exception et aux expériences premium.
+      </p>
+
+      <div class="cards">
+
+        <article class="card">
+          <div class="card-number">01 — LIFESTYLE</div>
+          <h3>Art de vivre</h3>
+          <p>
+            Les tendances et inspirations qui définissent
+            l'univers du luxe.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-number">02 — DESIGN</div>
+          <h3>Excellence</h3>
+          <p>
+            Des créations remarquables par leur esthétique,
+            leur qualité et leur caractère.
+          </p>
+        </article>
+
+        <article class="card">
+          <div class="card-number">03 — EXPÉRIENCE</div>
+          <h3>Prestige</h3>
+          <p>
+            Une immersion dans un monde où chaque détail compte.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- À PROPOS -->
+    <section id="apropos" class="about">
+
+      <h2 class="section-title">
+        À propos d'<span>AUREX</span>
+      </h2>
+
+      <p>
+        AUREX est un univers dédié aux passionnés de voitures,
+        de montres et de luxe. Notre objectif est de réunir
+        performance, précision, exclusivité et style dans
+        une expérience élégante.
+      </p>
+
+    </section>
+
+  </main>
+
+  <!-- CONTACT / FOOTER -->
+  <footer id="contact">
+    <strong>AUREX</strong> — CARS • WATCHES • LUXURY
+    <br><br>
+    © 2026 AndromaqueX × AUREX
+  </footer>
+
+</body>
+</html>
