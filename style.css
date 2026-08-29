@@ -59,14 +59,14 @@ body {
 .héros {
     width: 100%;
     min-height: 100vh;
-    padding-top: 70px;
-    position: centre;
+    position: relative;
     overflow: hidden;
 
     background-image: url("aurex-hero.png");
     background-position: center center;
     background-size: cover;
     background-repeat: no-repeat;
+}
 
     display: flex;
     align-items: center;
