@@ -60,7 +60,7 @@ body {
     width: 100%;
     min-height: 100vh;
     padding-top: 70px;
-    position: relative;
+    position: centre;
     overflow: hidden;
 
     background-image: url("aurex-hero.png");
